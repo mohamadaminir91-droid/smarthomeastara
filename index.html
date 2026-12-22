@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="فروشگاه تجهیزات برق، کلید هوشمند، دوربین مداربسته و هوشمندسازی ساختمان Smart Home Irani Astara.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://smarthomeastara.ir/">
+<meta property="og:title" content="Smart Home Irani Astara">
+<meta property="og:description" content="تجهیزات برق و هوشمندسازی ساختمان">
+<meta property="og:type" content="website">
+<title>Smart Home Irani Astara</title>
+<style>
+:root{--navy:#12385f;--blue:#1c5d91;--gold:#c49a38;--ink:#17283a;--muted:#667587;--bg:#f5f7fa;--line:#e4e9ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+header{background:#fff;border-bottom:3px solid var(--gold);padding:15px max(5%,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.brand{font-weight:900;color:var(--navy);font-size:20px}.brand b{color:var(--gold)}
+nav{display:flex;gap:16px;flex-wrap:wrap}a{color:var(--navy);text-decoration:none}button,.btn{border:0;border-radius:9px;padding:11px 15px;background:var(--navy);color:white;cursor:pointer;font:inherit}button.gold{background:var(--gold);color:#18283a}button.light{background:#edf2f7;color:var(--navy)}button.danger{background:#a83232}
+select,input,textarea{font:inherit;border:1px solid #ccd5df;border-radius:8px;padding:10px;background:white;max-width:100%}
+main{max-width:1180px;margin:auto;padding:22px}
+.hero{background:linear-gradient(115deg,#103458,#28689b);color:white;border-radius:18px;padding:52px 7%;margin:12px 0 28px}.hero h1{font-size:clamp(26px,4vw,42px);line-height:1.55;max-width:720px}.hero p{line-height:2;color:#e5edf5;max-width:680px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:30px 0 16px}.section-head h2{color:var(--navy);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;box-shadow:0 5px 18px #17314b0a}
+.cat{cursor:pointer;transition:.15s}.cat:hover{border-color:var(--gold);transform:translateY(-2px)}
+.cat .emoji{font-size:34px}.cat h3,.product h3{color:var(--navy);margin:9px 0}
+.product img{width:100%;height:175px;object-fit:contain;background:#f8fafc;border-radius:10px}
+.product p{color:var(--muted);line-height:1.8;font-size:14px}.price{color:#986f16;font-weight:bold}.actions{display:flex;gap:8px;flex-wrap:wrap}
+.hidden{display:none!important}.crumb{color:var(--muted);margin:12px 0}.panel{background:white;border:1px solid var(--line);padding:18px;border-radius:14px;margin:18px 0}
+form{display:grid;gap:10px;max-width:650px}label{font-size:14px;font-weight:bold}input,textarea,select{width:100%}textarea{min-height:90px}
+.notice{background:#fff7df;border:1px solid #ead18d;padding:13px;border-radius:10px;line-height:1.8;color:#654e17}
+footer{background:#102e50;color:white;text-align:center;padding:25px;line-height:2;margin-top:45px}
+#cartBadge{background:var(--gold);color:#17283a}
+table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid var(--line);text-align:right;font-size:14px}
+.small{font-size:12px;color:var(--muted);line-height:1.8}
+@media(max-width:650px){header{position:static}nav{width:100%;order:3}.hero{padding:32px 22px}main{padding:15px}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="#" onclick="goHome();return false">SMART HOME <b>IRANI ASTARA</b></a>
+ <nav><a href="#" onclick="goHome();return false" data-fa="خانه" data-en="Home" data-tr="Ana sayfa">خانه</a><a href="#categories" data-fa="دسته‌بندی‌ها" data-en="Categories" data-tr="Kategoriler">دسته‌بندی‌ها</a><a href="#contact" data-fa="تماس" data-en="Contact" data-tr="İletişim">تماس</a></nav>
+ <div class="actions"><select id="lang" onchange="setLang(this.value)" aria-label="زبان"><option value="fa">فارسی</option><option value="en">English</option><option value="tr">Türkçe</option></select><button id="cartBadge" onclick="openCart()">سبد خرید (0)</button></div>
+</header>
+<main>
+<section id="homeView">
+ <div class="hero"><h1 id="heroTitle">خانه‌ای هوشمند، امن و مدرن با <span style="color:#f2ce76">Smart Home Irani Astara</span></h1><p id="heroText">تجهیزات برق، کلیدهای هوشمند، دوربین‌های امنیتی و خدمات تخصصی هوشمندسازی ساختمان.</p><button class="gold" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">مشاهده دسته‌بندی‌ها</button></div>
+ <div class="section-head" id="categories"><h2>دسته‌بندی محصولات</h2></div>
+ <div class="grid" id="categoryGrid"></div>
+ <div id="categoryPage" class="hidden"><div class="crumb"><a href="#" onclick="goHome();return false">خانه</a> / <span id="categoryName"></span></div><div class="section-head"><h2 id="categoryHeading"></h2><button class="light" onclick="goHome()">بازگشت به دسته‌بندی‌ها</button></div><div class="grid" id="categoryProducts"></div></div>
+ <div class="section-head"><h2>خدمات ما</h2></div>
+ <div class="grid"><article class="card"><h3>💡 هوشمندسازی</h3><p>مشاوره و معرفی تجهیزات کنترل روشنایی و خانه هوشمند.</p></article><article class="card"><h3>📷 سیستم‌های نظارتی</h3><p>معرفی تجهیزات دوربین و راهکارهای امنیتی ساختمان.</p></article><article class="card"><h3>🔌 برق‌کاری ساختمان</h3><p>سیم‌کشی، لوله‌گذاری و اجرای خدمات برقی با هماهنگی متخصص.</p></article><article class="card"><h3>🏢 نورپردازی نما</h3><p>مشاوره نورپردازی و تجهیزات نمای ساختمان.</p></article></div>
+ <div class="section-head" id="contact"><h2>درخواست مشاوره و تماس</h2></div>
+ <div class="panel"><form onsubmit="submitInquiry(event)"><label for="custName">نام</label><input id="custName" required><label for="custPhone">شماره تماس</label><input id="custPhone" required type="tel"><label for="custMsg">توضیحات درخواست</label><textarea id="custMsg"></textarea><button type="submit">ساخت پیام درخواست</button><p class="small" id="inquiryResult">این نسخه آزمایشی درخواست را فقط در همین مرورگر نگه می‌دارد؛ ارسال واقعی پس از راه‌اندازی سرور فعال می‌شود.</p></form></div>
+</section>
+<section id="cartView" class="hidden"><div class="section-head"><h2>سبد خرید</h2><button class="light" onclick="goHome()">ادامه خرید</button></div><div class="panel" id="cartContents"></div></section>
+</main>
+<footer><b>Smart Home Irani Astara</b><br>تجهیزات برق و هوشمندسازی ساختمان<br><span class="small">اطلاعات تماس و نشانی رسمی پس از تأیید مالک اضافه شود.</span></footer>
+<script>
+const cats=['کلید هوشمند','دوربین مداربسته','نورپردازی و نمای برقی','سیم‌کشی و برق‌کاری','لوله‌گذاری','سایر محصولات'];
+const icons=['💡','📷','🏢','🔌','🛠️','📦'];
+const starter=[
+{id:'s1',name:'کلید هوشمند لمسی',category:cats[0],desc:'نمونه نمایشی؛ مشخصات نهایی را مدیریت وارد می‌کند.',price:'',mode:'quote',image:''},
+{id:'s2',name:'دوربین امنیتی',category:cats[1],desc:'نمونه نمایشی؛ مدل و مشخصات باید تکمیل شود.',price:'',mode:'quote',image:''}
+];
+let products=load('sha_products',starter),cart=load('sha_cart',[]),orders=load('sha_orders',[]);
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
+function persist(){localStorage.setItem('sha_products',JSON.stringify(products));localStorage.setItem('sha_cart',JSON.stringify(cart));localStorage.setItem('sha_orders',JSON.stringify(orders))}
+function renderCats(){document.getElementById('categoryGrid').innerHTML=cats.map((c,i)=>`<article class="card cat" onclick="openCategory('${c}')"><div class="emoji">${icons[i]}</div><h3>${c}</h3><p>مشاهده محصولات ←</p></article>`).join('')}
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function productCard(p){return `<article class="card product">${p.image?`<img src="${p.image}" alt="${safe(p.name)}">`:'<div style="height:175px;display:grid;place-items:center;background:#f8fafc;border-radius:10px;font-size:48px">📦</div>'}<h3>${safe(p.name)}</h3><p>${safe(p.desc)}</p><p class="price">${p.mode==='show'&&p.price?safe(p.price):'قیمت: استعلام'}</p><button onclick="addCart('${p.id}')">افزودن به سبد</button></article>`}
+function openCategory(c){document.getElementById('categoryPage').classList.remove('hidden');document.querySelector('#categoryPage').scrollIntoView({behavior:'smooth'});document.getElementById('categoryName').textContent=c;document.getElementById('categoryHeading').textContent=c;document.getElementById('categoryProducts').innerHTML=products.filter(p=>p.category===c).map(productCard).join('')||'<p>هنوز محصولی در این دسته ثبت نشده است.</p>'}
+function goHome(){document.getElementById('homeView').classList.remove('hidden');document.getElementById('cartView').classList.add('hidden');document.getElementById('categoryPage').classList.add('hidden');window.scrollTo(0,0)}
+function addCart(id){cart.push(id);persist();document.getElementById('cartBadge').textContent=`سبد خرید (${cart.length})`;alert('به سبد خرید اضافه شد.')}
+function openCart(){document.getElementById('homeView').classList.add('hidden');document.getElementById('cartView').classList.remove('hidden');renderCart();window.scrollTo(0,0)}
+function renderCart(){let items=cart.map(id=>products.find(p=>p.id===id)).filter(Boolean);document.getElementById('cartContents').innerHTML=items.length?items.map((p,i)=>`<p>${safe(p.name)} <button class="danger" onclick="removeCart(${i})">حذف</button></p>`).join('')+'<button onclick="placeOrder()">ثبت سفارش آزمایشی</button>':'سبد خرید خالی است.'}
+function removeCart(i){cart.splice(i,1);persist();document.getElementById('cartBadge').textContent=`سبد خرید (${cart.length})`;renderCart()}
+function placeOrder(){orders.push({date:new Date().toLocaleString(),items:cart.map(id=>products.find(p=>p.id===id)?.name).filter(Boolean)});cart=[];persist();document.getElementById('cartBadge').textContent='سبد خرید (0)';renderCart();alert('سفارش آزمایشی در همین مرورگر ذخیره شد؛ برای ارسال واقعی باید سرور راه‌اندازی شود.')}
+function submitInquiry(e){e.preventDefault();let req={name:document.getElementById('custName').value,phone:document.getElementById('custPhone').value,message:document.getElementById('custMsg').value};document.getElementById('inquiryResult').textContent='درخواست به‌صورت آزمایشی آماده شد. ارسال آنلاین تا اتصال سرور فعال نیست.';console.log('Demo inquiry',req)}
+function setLang(lang){let dict={fa:{dir:'rtl',hero:'خانه‌ای هوشمند، امن و مدرن با Smart Home Irani Astara',text:'تجهیزات برق، کلیدهای هوشمند، دوربین‌های امنیتی و خدمات تخصصی هوشمندسازی ساختمان.'},en:{dir:'ltr',hero:'A smarter, safer home with Smart Home Irani Astara',text:'Electrical equipment, smart switches, security cameras and smart-building services.'},tr:{dir:'ltr',hero:'Smart Home Irani Astara ile akıllı ve güvenli yaşam',text:'Elektrik ekipmanları, akıllı anahtarlar, güvenlik kameraları ve bina otomasyonu.'}};document.documentElement.lang=lang;document.documentElement.dir=dict[lang].dir;document.getElementById('heroTitle').textContent=dict[lang].hero;document.getElementById('heroText').textContent=dict[lang].text;document.querySelectorAll('nav a').forEach(a=>a.textContent=a.dataset[lang]);}
+document.getElementById('cartBadge').textContent=`سبد خرید (${cart.length})`;renderCats();
+</script>
+</body></html>
